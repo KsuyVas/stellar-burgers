@@ -1,19 +1,85 @@
-# Проектная работа 11-го спринта
+# Stellar Burgers — SPA для заказа бургеров
 
-[Макет](<https://www.figma.com/file/vIywAvqfkOIRWGOkfOnReY/React-Fullstack_-Проектные-задачи-(3-месяца)_external_link?type=design&node-id=0-1&mode=design>)
+SPA-приложение «космической бургерной»: пользователь собирает бургер из ингредиентов, оформляет заказ, видит ленту заказов и историю своих заказов. Доступ к профилю, истории заказов и оформлению заказа — только для авторизованных пользователей.
 
-[Чеклист](https://www.notion.so/praktikum/0527c10b723d4873aa75686bad54b32e?pvs=4)
+Проект выполнен в рамках курса «Frontend-разработчик» Яндекс Практикума
 
-## Этапы работы:
+## Стек технологий
 
-1. Разверните проект и ознакомьтесь с кодом. Все необходимые вам компоненты уже созданы и лежат в папке `src/components`
+- **Frontend:** React, TypeScript, React Router v6
+- **Состояние:** Redux Toolkit, redux-thunk
+- **Сборка:** Webpack 5
+- **Качество кода:** ESLint, Prettier
+- **Тестирование:** Jest, React Testing Library, Playwright
+- **UI:** библиотека компонентов `@zlden/react-developer-burger-ui-components`
+- **Документация компонентов:** Storybook
 
-2. Настройте роутинг.
+## Функциональность
 
-3. Напишите функционал запросов данных с сервера, используя `Redux` и глобальный `store`. Сами "ручки" уже прописаны и лежат в `utils/burger-api.ts`
+- Роутинг на `react-router-dom`: 9 маршрутов, включая 3 защищённых, 3 модальных маршрута и страницу 404
+- Авторизация и защищённые маршруты: редирект на `/login` и возврат на исходный URL
+- Конструктор бургера: добавление и удаление ингредиентов, подсчёт стоимости
+- Лента заказов (`/feed`) и история заказов (`/profile/orders`) с обновлением в реальном времени
+- Редактирование профиля: подстановка данных, кнопки «Отмена» / «Сохранить», отправка изменений в API
+- Модальные окна с прямым переходом по URL (`/ingredients/:id`, `/feed/:number`, `/profile/orders/:number`)
 
-4. Настройте авторизацию и создайте защищённые роуты.
+## Быстрый старт
 
-## Важно:
+### Системные требования
 
-Для корректной работы запросов к серверу необходимо добавить переменную BURGER_API_URL в окружение. Сама ссылка находится в файле `.env.example`.
+- Node.js 20
+- npm
+
+### Переменные окружения
+
+Создай `.env` в корне проекта:
+
+    BURGER_API_URL=https://norma.education-services.ru/api
+
+### Установка и запуск
+
+    npm install
+    npm start
+
+После запуска открой адрес, который выведет dev-сервер в терминале (обычно http://localhost:3000).
+
+## Тесты
+
+- **Юнит-тесты (Jest + React Testing Library):** редьюсеры слайсов `ingredients` и `burgerConstructor` — обработка экшенов, включая `pending` / `rejected` / `fulfilled` и неизвестный экшен.
+- **Интеграционные тесты (Playwright):** страница конструктора бургера — перехват запроса ингредиентов (HAR-мок), добавление ингредиентов, работа модальных окон, создание заказа.
+
+### Запуск тестов
+
+    npm run test
+    npm run test:watch
+    npm run test:coverage
+    npm run test:playwright
+    npm run test:playwright-headed
+    npm run test:playwright-ui
+
+## Скрипты
+
+| Скрипт | Что делает |
+|---|---|
+| `npm start` | Запуск dev-сервера Webpack |
+| `npm run test` | Запуск юнит-тестов Jest |
+| `npm run test:watch` | Jest в watch-режиме |
+| `npm run test:coverage` | Покрытие тестами |
+| `npm run test:playwright` | Запуск интеграционных тестов Playwright |
+| `npm run test:playwright-ui` | Playwright в UI-режиме |
+| `npm run lint` | Проверка ESLint |
+| `npm run lint:fix` | Автоисправление lint-ошибок |
+| `npm run format` | Форматирование через Prettier |
+| `npm run storybook` | Запуск Storybook |
+| `npm run build-storybook` | Сборка Storybook |
+
+## Выводы
+
+- Больше всего в проекте понравилось настраивать роутинг: реализовала 9 маршрутов, включая защищённые и модальные, прямой заход по URL и страницу 404.
+- Получила опыт работы с Redux Toolkit и Thunk: глобальное состояние, запросы к API, лоадеры.
+- Познакомилась с тестированием (Jest, Playwright); в планах — глубже разобраться в этой теме.
+
+## Ссылки
+
+- Репозиторий: https://github.com/KsuyVas/stellar-burgers
+- Профиль: https://github.com/KsuyVas
